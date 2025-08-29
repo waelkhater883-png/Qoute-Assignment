@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Qoutes App</title>
+    <link rel="stylesheet" href="./css/style.css">
+    <link rel="stylesheet" href="./js/main.js">
+    <link rel="stylesheet" href="./bootstrap-5.3.7-dist/bootstrap-5.3.7-dist/css/bootstrap-grid.min.css">
+</head>
+<body>
+<div class="loly">
+  <h1>Quote of the Day</h1>
+  <p>Press the button below to receive a random quote!</p>
+
+  <!-- الزرار -->
+  <button onclick="newQuote()">New Quote</button>
+
+  <!-- هنا هيظهر الكوت تحت الزرار -->
+  <div id="quote"> </div>
+
+</div>
+
+
+ <script>
+    // مصفوفة فيها كوتس
+    const quotes = [
+      "The best way to get started is to quit talking and begin doing.",
+      "Don’t let yesterday take up too much of today.",
+      "It’s not whether you get knocked down, it’s whether you get up.",
+      "If you are working on something exciting, it will keep you motivated.",
+      "Success doesn’t come overnight, keep going."
+    ];
+
+    function newQuote() {
+      const randomIndex = Math.floor(Math.random() * quotes.length);
+      const quoteElement = document.getElementById("quote");
+      
+      // يخفي النص الأول
+      quoteElement.style.opacity = 0;
+
+      setTimeout(() => {
+        // يغير النص
+        quoteElement.innerText = quotes[randomIndex];
+        // يظهره بحركة Fade in
+        quoteElement.style.opacity = 1;
+      }, 200);
+    }
+  </script>
+
+
+
+
+
+
+
+
+
+    <script src="./bootstrap-5.3.7-dist/bootstrap-5.3.7-dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
